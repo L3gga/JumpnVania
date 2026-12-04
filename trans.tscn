@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b56ydnu4jp5so"]
+
+[ext_resource type="Script" uid="uid://ci5virk30wtxe" path="res://color_rect.gd" id="1_rptcu"]
+
+[sub_resource type="GDScript" id="GDScript_aa1ht"]
+script/source = "extends CanvasLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="Animation" id="Animation_oixiv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rptcu"]
+resource_name = "fade_out"
+length = 0.73333335
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ephgm"]
+_data = {
+&"RESET": SubResource("Animation_oixiv"),
+&"fade_out": SubResource("Animation_rptcu")
+}
+
+[sub_resource type="GDScript" id="GDScript_rptcu"]
+script/source = "extends AnimationPlayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Node2D" type="Node2D" unique_id=93913465]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=47191429]
+layer = 100
+script = SubResource("GDScript_aa1ht")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=949471260]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1154.0
+offset_bottom = 647.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_rptcu")
+
+[node name="AP" type="AnimationPlayer" parent="CanvasLayer" unique_id=1834097129]
+libraries/ = SubResource("AnimationLibrary_ephgm")
+script = SubResource("GDScript_rptcu")
