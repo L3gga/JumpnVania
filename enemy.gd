@@ -17,7 +17,7 @@ func _ready() -> void:
 	edge.connect(_turn)
 	norm = RayCast2D.new()
 	norm.target_position.y = 20
-	norm.position.x += -15
+	norm.position.x += 15
 	self.add_child(norm)
 	hitbox.body_entered.connect(_on_hit)
 	
@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 	if velocity.x == 0.0 and enemy.flip_h:
 		enemy.flip_h = false
 		direction = 1.0
+		
 	elif velocity.x == 0.0 and !enemy.flip_h:
 		enemy.flip_h = true
 		direction = -1.0
@@ -51,6 +52,7 @@ func _turn():
 	else:
 		enemy.flip_h = false
 	direction *= -1.0
+	norm.position.x *= -1.0
 
 func _on_hit(catcher):
 	print("HIT")
