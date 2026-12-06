@@ -63,12 +63,12 @@ func _physics_process(delta: float) -> void:
 		player.play("fall")
 	
 	# HANDLE SLASH
-	if Input.is_action_just_pressed("ui_punch"):
+	if Input.is_action_just_pressed("ui_punch") and !punching:
 		player.play("slash")
 		punching = true
 		slash.visible = true
 		punch_timer.start()
-		slash.play("default")
+		
 		
 		
 	# HANDLE WALK AND DASH

@@ -254,9 +254,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vd78s")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
-"speed": 8.0
+"speed": 12.0
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=410770056]
@@ -284,13 +284,11 @@ wait_time = 0.125
 wait_time = 0.393
 
 [node name="punch_timer" type="Timer" parent="." unique_id=1455009014]
-wait_time = 0.25
+wait_time = 0.333
+ignore_time_scale = true
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=872035943]
-visible = false
 texture_filter = 3
 position = Vector2(7.7310925, -4.033613)
 scale = Vector2(0.854, 0.968)
 sprite_frames = SubResource("SpriteFrames_8q4n2")
-frame = 2
-frame_progress = 0.16886242
