@@ -1186,7 +1186,8 @@ scale = Vector2(1.6019553, 1.3619248)
 texture = ExtResource("1_lgbxb")
 
 [node name="CharacterBody2D" parent="." unique_id=410770056 instance=ExtResource("2_blbyg")]
-position = Vector2(78, 132)
+position = Vector2(83.00001, 120)
+scale = Vector2(3.5, 3.5)
 
 [node name="TM" type="TileMap" parent="." unique_id=65708845]
 texture_filter = 3
@@ -1202,12 +1203,12 @@ layer_1/tile_data = PackedInt32Array(1310752, 458752, 196611, 983046, 1048576, 6
 metadata/_edit_lock_ = true
 
 [node name="enemy" parent="." unique_id=996347720 instance=ExtResource("6_tutpl")]
-position = Vector2(1174, 501)
-scale = Vector2(2.375, 2.375)
+position = Vector2(1197.0001, 485.00003)
+scale = Vector2(3.5, 3.5)
 
 [node name="enemy2" parent="." unique_id=1629624044 instance=ExtResource("6_tutpl")]
-position = Vector2(979, 535)
-scale = Vector2(2.375, 2.375)
+position = Vector2(964, 517)
+scale = Vector2(3.5, 3.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=399885032]
 position = Vector2(576, 254.00003)

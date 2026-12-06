@@ -855,12 +855,15 @@ func _process(delta: float) -> void:
 	pass
 "
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_u0aav"]
+
 [node name="Node2D" type="Node2D" unique_id=177872615]
 script = ExtResource("1_q6r6c")
 
 [node name="CharacterBody2D" parent="." unique_id=410770056 instance=ExtResource("3_epypp")]
 z_index = 1
-position = Vector2(83, 565)
+position = Vector2(56.000004, 557)
+scale = Vector2(3.595, 3.595)
 
 [node name="StaticBody2D2" parent="." unique_id=2128780382 instance=ExtResource("4_0hol4")]
 show_behind_parent = true
@@ -882,10 +885,11 @@ layer_1/tile_data = PackedInt32Array(589835, 458757, 5, 458763, 458757, 5, 52429
 script = SubResource("GDScript_0hol4")
 
 [node name="transition" parent="." unique_id=93913465 instance=ExtResource("6_kdubu")]
+metadata/_edit_lock_ = true
 
 [node name="enemy" parent="." unique_id=996347720 instance=ExtResource("7_d21ai")]
-position = Vector2(910, 562.00006)
-scale = Vector2(2.365, 2.365)
+position = Vector2(852, 542)
+scale = Vector2(3.55, 3.55)
 
 [node name="healthbar" type="Sprite2D" parent="." unique_id=2071853118]
 position = Vector2(157, 42.000004)
@@ -895,3 +899,7 @@ texture = ExtResource("9_4d7sh")
 [node name="Coin" parent="." unique_id=704769601 instance=ExtResource("10_ir8iy")]
 position = Vector2(901.99994, 278)
 scale = Vector2(0.415, 0.415)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=666962309]
+sprite_frames = SubResource("SpriteFrames_u0aav")
+frame_progress = 1.0

@@ -288,6 +288,7 @@ wait_time = 0.333
 ignore_time_scale = true
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=872035943]
+visible = false
 texture_filter = 3
 position = Vector2(7.7310925, -4.033613)
 scale = Vector2(0.854, 0.968)
