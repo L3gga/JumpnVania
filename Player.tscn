@@ -283,7 +283,7 @@ wait_time = 0.125
 wait_time = 0.393
 
 [node name="punch_timer" type="Timer" parent="." unique_id=1455009014]
-wait_time = 0.25
+wait_time = 0.5
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=872035943]
 visible = false

@@ -67,8 +67,9 @@ func _physics_process(delta: float) -> void:
 		player.play("slash")
 		punching = true
 		slash.visible = true
-		slash.play("default")
 		punch_timer.start()
+		slash.play("default")
+		
 		
 	# HANDLE WALK AND DASH
 	var direction := Input.get_axis("ui_left", "ui_right")
