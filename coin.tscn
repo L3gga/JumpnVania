@@ -75,6 +75,7 @@ animations = [{
 shape = SubResource("CapsuleShape2D_1ypoa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1350733869]
+texture_filter = 3
 sprite_frames = SubResource("SpriteFrames_u0aav")
 animation = &"rotate"
 autoplay = "rotate"

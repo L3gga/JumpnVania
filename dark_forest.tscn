@@ -1168,16 +1168,19 @@ size = Vector2(223, 93)
 script = ExtResource("1_ttpbr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1558032354]
+texture_filter = 3
 position = Vector2(575.5, 325.5)
 scale = Vector2(1.6019553, 1.3619248)
 texture = ExtResource("1_lgbxb")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1179290476]
+texture_filter = 3
 position = Vector2(1613, 326)
 scale = Vector2(1.6019553, 1.3619248)
 texture = ExtResource("1_lgbxb")
 
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1335002892]
+texture_filter = 3
 position = Vector2(2651, 324)
 scale = Vector2(1.6019553, 1.3619248)
 texture = ExtResource("1_lgbxb")
@@ -1186,6 +1189,7 @@ texture = ExtResource("1_lgbxb")
 position = Vector2(78, 132)
 
 [node name="TM" type="TileMap" parent="." unique_id=65708845]
+texture_filter = 3
 scale = Vector2(1.985, 1.985)
 tile_set = SubResource("TileSet_8q4n2")
 rendering_quadrant_size = 32
@@ -1221,6 +1225,7 @@ drag_bottom_margin = 1.0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1411676813]
 
 [node name="healthbar" type="Sprite2D" parent="CanvasLayer" unique_id=604503500]
+texture_filter = 3
 position = Vector2(157, 42.000004)
 scale = Vector2(0.4866667, 0.455)
 texture = ExtResource("8_544s1")

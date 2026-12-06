@@ -864,10 +864,12 @@ position = Vector2(83, 565)
 
 [node name="StaticBody2D2" parent="." unique_id=2128780382 instance=ExtResource("4_0hol4")]
 show_behind_parent = true
+texture_filter = 3
 position = Vector2(648, 327)
 metadata/_edit_lock_ = true
 
 [node name="TM" type="TileMap" parent="." unique_id=1914591041]
+texture_filter = 3
 position = Vector2(0, 11.93)
 scale = Vector2(3.06, 3.06)
 tile_set = SubResource("TileSet_8q4n2")

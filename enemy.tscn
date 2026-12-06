@@ -50,6 +50,7 @@ collision_layer = 4
 script = ExtResource("1_4gyqm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1041873121]
+texture_filter = 3
 sprite_frames = SubResource("SpriteFrames_8q4n2")
 animation = &"move"
 frame = 3
