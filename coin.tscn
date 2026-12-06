@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://b74j2qfw8qpm" path="res://objects/coins/coin2.png" id="2_te2np"]
 [ext_resource type="Texture2D" uid="uid://c2cmq3ucch4ol" path="res://objects/coins/coin3.png" id="3_m1j4n"]
 [ext_resource type="Texture2D" uid="uid://t1fc2gseg22e" path="res://objects/coins/coin4.png" id="4_v1mwu"]
-[ext_resource type="Texture2D" uid="uid://dy1rmuc0b4y6o" path="res://objects/coins/coin5.png" id="5_uf4yh"]
 [ext_resource type="Texture2D" uid="uid://dtxy2hbh7ggb8" path="res://objects/coins/coin6.png" id="6_ciu18"]
 [ext_resource type="Texture2D" uid="uid://blt3rhr6lagqj" path="res://objects/coins/coin7.png" id="7_ybu58"]
 
@@ -26,10 +25,6 @@ region = Rect2(0, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4rshd"]
 atlas = ExtResource("4_v1mwu")
-region = Rect2(0, 0, 200, 200)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oechm"]
-atlas = ExtResource("5_uf4yh")
 region = Rect2(0, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3tkn"]
@@ -54,9 +49,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4rshd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oechm")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x3tkn")
