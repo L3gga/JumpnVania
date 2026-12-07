@@ -5,7 +5,7 @@ extends Node2D
 @onready var enemy : CharacterBody2D = get_node("enemy")
 @onready var health : Sprite2D = get_node("healthbar")
 @onready var coin : Area2D = get_node("Coin")
-@onready var global = get_node("res://global.gd")
+@onready var global = load("res://global.gd").new()
 var next : PackedScene = load("res://dark_forest.tscn")
 var colorRec
 # Called when the node enters the scene tree for the first time.
@@ -44,7 +44,8 @@ func _my_level_was_completed():
 	await colorRec.ap.animation_finished
 			
 func _on_animation_finished(catcher):
-	global.pass_lives_score(player.lives, player.score)
+	global.player_lives = player.lives
+	global.player_score = 
 	get_tree().change_scene_to_packed(next)
 	
 func _take_live():
