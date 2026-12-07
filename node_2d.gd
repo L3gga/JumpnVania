@@ -5,7 +5,6 @@ extends Node2D
 @onready var enemy : CharacterBody2D = get_node("enemy")
 @onready var health : Sprite2D = get_node("healthbar")
 @onready var coin : Area2D = get_node("Coin")
-@onready var global = load("res://global.gd").new()
 var next : PackedScene = load("res://dark_forest.tscn")
 var colorRec
 # Called when the node enters the scene tree for the first time.
@@ -44,10 +43,28 @@ func _my_level_was_completed():
 	await colorRec.ap.animation_finished
 			
 func _on_animation_finished(catcher):
-	global.player_lives = player.lives
-	global.player_score = 
+	_save_lives()
+	_save_score()
 	get_tree().change_scene_to_packed(next)
 	
 func _take_live():
 	player.lives -= 1
 	
+func _save_lives():
+	var file = FileAccess.open("res://stat_files/live_sheet.txt",FileAccess.WRITE)
+	file.store_string(str(player.lives))
+	
+func _save_score():
+	var file = FileAccess.open("res://stat_files/score_sheet.txt",FileAccess.WRITE)
+	file.store_string(str(player.score))
+	
+#reads lives file
+func _get_lives():
+	var file = FileAccess.open("res://stat_files/live_sheet.txt",FileAccess.READ)
+	var cont = file.get_as_text()
+	return cont
+# reads coind_score file
+func _get_score():
+	var file = FileAccess.open("res://stat_files/score_sheet.txt",FileAccess.READ)
+	var cont = file.get_as_text()
+	return cont

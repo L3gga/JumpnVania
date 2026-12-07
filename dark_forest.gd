@@ -19,10 +19,10 @@ func _ready() -> void:
 	enemy.hit.connect(_take_live)
 	water.body_entered.connect(func(catcher): player.sink = true)
 	water.body_exited.connect(func(catcherd): player.sink = false)
-	print(global.player_lives)
-	print(global.player_score)
-	#player.lives = global.player_lives
-	#player.score = global.player_score
+	player.lives = int(_get_lives())
+	player.score = int(_get_score())
+	print(int(_get_lives()))
+	print(int(_get_score()))
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -58,14 +58,39 @@ func _process(delta: float) -> void:
 		get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 		get_tree().quit()
 
+# implements fade out animaton
 func _my_level_was_completed():
 	if !out:
 		colorRec.ap.play("fade_out")
 		await colorRec.ap.animation_finished	
 		out = true
 	
+# loads the NEXT SCENE
 func _on_animation_finished(catcher):
 	get_tree().change_scene_to_packed(next)	
 	
+# subtrcts LIVES
 func _take_live():
 	player.lives -= 1
+	
+# saves number of lives left in a txt file 
+func _save_lives():
+	var file = FileAccess.open("res://stat_files/live_sheet.txt",FileAccess.WRITE)
+	file.store_string(str(player.lives.to_string))
+
+# saves coin-score in a txt file
+func _save_score():
+	var file = FileAccess.open("res://stat_files/score_sheet.txt",FileAccess.WRITE)
+	file.store_string(str(player.score))
+
+#reads lives file
+func _get_lives():
+	var file = FileAccess.open("res://stat_files/live_sheet.txt",FileAccess.READ)
+	var cont = file.get_as_text()
+	return cont
+	
+# reads coind_score file
+func _get_score():
+	var file = FileAccess.open("res://stat_files/score_sheet.txt",FileAccess.READ)
+	var cont = file.get_as_text()
+	return cont

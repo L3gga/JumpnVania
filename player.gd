@@ -45,7 +45,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_bound_check()
-	print(sink)
 	# ADD THE GRAVITY.
 	if not is_on_floor() and !dash: # collision-check????
 		velocity += (get_gravity() * fall_factor_fast) * delta
@@ -80,9 +79,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 		_dir_check()
 		if Input.is_action_just_pressed("ui_dash") and velocity.x != 0 and !dash:
-			print("dash was just pressed")
-			_on_dash(direction)
-			print(velocity.x)		
+			_on_dash(direction)	
 			#await timer.timeout
 	elif direction and dash and !cool:
 		_dir_check()

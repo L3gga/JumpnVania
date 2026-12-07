@@ -44,7 +44,6 @@ func _physics_process(delta: float) -> void:
 func edge_check(): # implement it with RayCastQuery instead of RayCast2D!!!
 	if norm.is_colliding() == false:
 		edge.emit()
-		print("EMITTED")
 # TURNS AROUND ENEMY upon edge-emition
 func _turn():
 	if !enemy.flip_h:
