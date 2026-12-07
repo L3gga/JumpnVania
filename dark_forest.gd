@@ -29,7 +29,6 @@ func _process(delta: float) -> void:
 		
 	# handles quitting and dying
 	if Input.is_action_pressed("ui_exit") or lives == 0:
-		health.texture = load("res://player_animations/dead.png")
 		_my_level_was_completed()
 		get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 		get_tree().quit()

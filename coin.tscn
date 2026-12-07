@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cg0ccwqd8r7au"]
 
 [ext_resource type="Texture2D" uid="uid://dl8nhnl81p66q" path="res://objects/coins/coin1.png" id="1_o4fra"]
+[ext_resource type="Script" uid="uid://of6we5echr14" path="res://coin.gd" id="1_te2np"]
 [ext_resource type="Texture2D" uid="uid://b74j2qfw8qpm" path="res://objects/coins/coin2.png" id="2_te2np"]
 [ext_resource type="Texture2D" uid="uid://c2cmq3ucch4ol" path="res://objects/coins/coin3.png" id="3_m1j4n"]
 [ext_resource type="Texture2D" uid="uid://t1fc2gseg22e" path="res://objects/coins/coin4.png" id="4_v1mwu"]
@@ -62,8 +63,10 @@ animations = [{
 }]
 
 [node name="Area2D" type="Area2D" unique_id=753995278]
+script = ExtResource("1_te2np")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=414852689]
+top_level = true
 shape = SubResource("CapsuleShape2D_1ypoa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1350733869]

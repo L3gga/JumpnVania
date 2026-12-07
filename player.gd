@@ -23,6 +23,8 @@ var cool = false
 var punching = false
 var border
 var sink = false
+var score = 0
+var lives = 5
 
 func _ready() -> void:
 	# DASH TIMER
@@ -65,6 +67,7 @@ func _physics_process(delta: float) -> void:
 	# HANDLE SLASH
 	if Input.is_action_just_pressed("ui_punch") and !punching:
 		player.play("slash")
+		slash.play("default")
 		punching = true
 		slash.visible = true
 		punch_timer.start()

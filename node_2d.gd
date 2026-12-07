@@ -4,9 +4,10 @@ extends Node2D
 @onready var trans : Node2D = get_node("transition")
 @onready var enemy : CharacterBody2D = get_node("enemy")
 @onready var health : Sprite2D = get_node("healthbar")
+@onready var coin : Area2D = get_node("Coin")
+@onready var global = get_node("res://global.gd")
 var next : PackedScene = load("res://dark_forest.tscn")
 var colorRec
-var lives = 5
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	colorRec = trans.get_node("CanvasLayer/ColorRect")
@@ -15,32 +16,37 @@ func _ready() -> void:
 	player.out_of_bounds.connect(func(): _my_level_was_completed())
 	enemy.hit.connect(_take_live)
 	
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# handles QUITTING the game
-	if Input.is_action_pressed("ui_exit") or lives == 0:
+	if Input.is_action_pressed("ui_exit") or player.lives == 0:
 		_my_level_was_completed()
 		get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 		get_tree().quit()
 	
 	# handles healthbar
-	if lives == 1:
+	if player.lives == 1:
 		health.texture = load("res://new_healthbar/newHealth_15.png")
-	elif lives == 2:
+	elif player.lives == 2:
 		health.texture = load("res://new_healthbar/newHealth_25.png")
-	elif lives == 3:
+	elif player.lives == 3:
 		health.texture = load("res://new_healthbar/newHealth_35.png")
-	elif lives == 4:
+	elif player.lives == 4:
 		health.texture = load("res://new_healthbar/newHealth_45.png")
+		
+	# handles coin collection
+
 
 func _my_level_was_completed():
 	colorRec.ap.play("fade_out")
 	await colorRec.ap.animation_finished
 			
 func _on_animation_finished(catcher):
+	global.pass_lives_score(player.lives, player.score)
 	get_tree().change_scene_to_packed(next)
 	
 func _take_live():
-	lives -= 1
+	player.lives -= 1
 	

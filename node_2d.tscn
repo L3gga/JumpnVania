@@ -899,6 +899,17 @@ texture = ExtResource("9_4d7sh")
 [node name="Coin" parent="." unique_id=704769601 instance=ExtResource("10_ir8iy")]
 position = Vector2(901.99994, 278)
 scale = Vector2(0.415, 0.415)
+collision_mask = 3
+
+[node name="Coin3" parent="." unique_id=753995278 instance=ExtResource("10_ir8iy")]
+position = Vector2(565, 125.000015)
+scale = Vector2(0.415, 0.415)
+collision_mask = 3
+
+[node name="Coin2" parent="." unique_id=1951957484 instance=ExtResource("10_ir8iy")]
+position = Vector2(219.00006, 124.000015)
+scale = Vector2(0.415, 0.415)
+collision_mask = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=666962309]
 sprite_frames = SubResource("SpriteFrames_u0aav")
