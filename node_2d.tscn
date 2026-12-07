@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c5o6b0b372v3u" path="res://enemy.tscn" id="7_d21ai"]
 [ext_resource type="Texture2D" uid="uid://btoxd5h2mwwmx" path="res://new_healthbar/newHealth_full.png" id="9_4d7sh"]
 [ext_resource type="PackedScene" uid="uid://cg0ccwqd8r7au" path="res://coin.tscn" id="10_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://dl8nhnl81p66q" path="res://objects/coins/coin1.png" id="11_hqns4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ir8iy"]
 texture = ExtResource("4_4d7sh")
@@ -891,11 +892,6 @@ metadata/_edit_lock_ = true
 position = Vector2(852, 542)
 scale = Vector2(3.55, 3.55)
 
-[node name="healthbar" type="Sprite2D" parent="." unique_id=2071853118]
-position = Vector2(157, 42.000004)
-scale = Vector2(0.4866667, 0.455)
-texture = ExtResource("9_4d7sh")
-
 [node name="Coin" parent="." unique_id=704769601 instance=ExtResource("10_ir8iy")]
 position = Vector2(901.99994, 278)
 scale = Vector2(0.415, 0.415)
@@ -914,3 +910,24 @@ collision_mask = 3
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=666962309]
 sprite_frames = SubResource("SpriteFrames_u0aav")
 frame_progress = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=245885202]
+
+[node name="healthbar" type="Sprite2D" parent="CanvasLayer" unique_id=18040647]
+position = Vector2(157, 42.000004)
+scale = Vector2(0.4866667, 0.455)
+texture = ExtResource("9_4d7sh")
+
+[node name="coin_ui" type="Sprite2D" parent="CanvasLayer" unique_id=1150785041]
+position = Vector2(1098, 44)
+scale = Vector2(0.5, 0.52)
+texture = ExtResource("11_hqns4")
+
+[node name="score" type="RichTextLabel" parent="CanvasLayer" unique_id=458157370]
+offset_left = 996.0
+offset_top = 8.0
+offset_right = 1044.0
+offset_bottom = 55.0
+scale = Vector2(1.555, 1.555)
+horizontal_alignment = 1
+vertical_alignment = 1

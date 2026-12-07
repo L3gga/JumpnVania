@@ -19,6 +19,7 @@ func _ready() -> void:
 	enemy.hit.connect(_take_live)
 	water.body_entered.connect(func(catcher): player.sink = true)
 	water.body_exited.connect(func(catcherd): player.sink = false)
+	EvenBus.collected.connect(_one_up)
 	player.lives = int(_get_lives())
 	player.score = int(_get_score())
 	score.add_text(_get_score())
@@ -95,3 +96,8 @@ func _get_score():
 	var file = FileAccess.open("res://stat_files/score_sheet.txt",FileAccess.READ)
 	var cont = file.get_as_text()
 	return cont
+	
+func _one_up():
+	player.score += 1
+	score.clear()
+	score.add_text(_get_score())

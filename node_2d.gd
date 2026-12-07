@@ -3,7 +3,8 @@ extends Node2D
 @onready var player : CharacterBody2D = get_node("CharacterBody2D")
 @onready var trans : Node2D = get_node("transition")
 @onready var enemy : CharacterBody2D = get_node("enemy")
-@onready var health : Sprite2D = get_node("healthbar")
+@onready var health : Sprite2D = get_node("CanvasLayer/healthbar")
+@onready var score : RichTextLabel = get_node("CanvasLayer/score")
 @onready var coin : Area2D = get_node("Coin")
 var next : PackedScene = load("res://dark_forest.tscn")
 var colorRec
@@ -14,7 +15,8 @@ func _ready() -> void:
 	player.testSig.connect(func(): print("SIGNAL RECEIVED"))
 	player.out_of_bounds.connect(func(): _my_level_was_completed())
 	enemy.hit.connect(_take_live)
-	
+	EvenBus.collected.connect(func(): player.score += 1)
+	score.add_text(_get_score())
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

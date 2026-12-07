@@ -4,9 +4,13 @@ extends Area2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-	self.body_entered.connect(func(catcher): self.queue_free())
-
+	self.body_entered.connect(_collect)
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _collect(catcher):
+	self.queue_free()
+	EvenBus.collected.emit()
