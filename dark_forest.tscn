@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ct55r8qe35nxn" path="res://sheets/sunny_tiles.png" id="6_das5r"]
 [ext_resource type="PackedScene" uid="uid://c5o6b0b372v3u" path="res://enemy.tscn" id="6_tutpl"]
 [ext_resource type="Texture2D" uid="uid://btoxd5h2mwwmx" path="res://new_healthbar/newHealth_full.png" id="8_544s1"]
+[ext_resource type="Texture2D" uid="uid://dl8nhnl81p66q" path="res://objects/coins/coin1.png" id="10_3vl7r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ttpbr"]
 texture = ExtResource("3_iml8p")
@@ -1230,6 +1231,20 @@ texture_filter = 3
 position = Vector2(157, 42.000004)
 scale = Vector2(0.4866667, 0.455)
 texture = ExtResource("8_544s1")
+
+[node name="coin_ui" type="Sprite2D" parent="CanvasLayer" unique_id=594008777]
+position = Vector2(1098, 44)
+scale = Vector2(0.5, 0.52)
+texture = ExtResource("10_3vl7r")
+
+[node name="score" type="RichTextLabel" parent="CanvasLayer" unique_id=2019796734]
+offset_left = 996.0
+offset_top = 8.0
+offset_right = 1044.0
+offset_bottom = 55.0
+scale = Vector2(1.555, 1.555)
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="water" type="Area2D" parent="." unique_id=1492715190]
 position = Vector2(2238, 620)

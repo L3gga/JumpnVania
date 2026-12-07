@@ -5,7 +5,7 @@ extends Node2D
 @onready var cam : Camera2D = get_node("Camera2D")
 @onready var health : Sprite2D = get_node("CanvasLayer/healthbar")
 @onready var water : Area2D = get_node("water")
-@onready var global = load("res://global.gd").new()
+@onready var score : RichTextLabel = get_node("CanvasLayer/score")
 var border
 var next : PackedScene = load("res://node_2dc.tscn")
 var out = false
@@ -21,6 +21,7 @@ func _ready() -> void:
 	water.body_exited.connect(func(catcherd): player.sink = false)
 	player.lives = int(_get_lives())
 	player.score = int(_get_score())
+	score.add_text(_get_score())
 	print(int(_get_lives()))
 	print(int(_get_score()))
 	

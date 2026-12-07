@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://cj6gsrgluma30"]
 
-[ext_resource type="Script" uid="uid://333cje1774vx" path="res://global.gd" id="1_6q3x5"]
+[sub_resource type="GDScript" id="GDScript_rl7ok"]
+script/source = "extends Node
+var player_lives = 0
+var player_score = 0
+
+# Called when the node enters the scene tree for the first time.
+
+
+func pass_lives_score(lives, score):
+	player_lives = lives
+	player_score = score
+func get_lives_score(lives, score):
+	lives = player_lives
+	score = player_score
+"
 
 [node name="global_save" type="Node2D" unique_id=391295281]
-script = ExtResource("1_6q3x5")
+script = SubResource("GDScript_rl7ok")
