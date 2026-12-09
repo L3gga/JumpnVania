@@ -15,7 +15,7 @@ func _ready() -> void:
 	player.testSig.connect(func(): print("SIGNAL RECEIVED"))
 	player.out_of_bounds.connect(func(): _my_level_was_completed())
 	enemy.hit.connect(_take_live)
-	EvenBus.collected.connect(func(): player.score += 1)
+	EvenBus.collected.connect(_update_score)
 	score.add_text(_get_score())
 	
 
@@ -51,6 +51,11 @@ func _on_animation_finished(catcher):
 	
 func _take_live():
 	player.lives -= 1
+
+func _update_score():
+		player.score += 1
+		score.clear()
+		score.add_text(_get_score())
 	
 func _save_lives():
 	var file = FileAccess.open("res://stat_files/live_sheet.txt",FileAccess.WRITE)
