@@ -55,7 +55,7 @@ func _take_live():
 func _update_score():
 		player.score += 1
 		score.clear()
-		score.add_text(_get_score())
+		score.add_text(_get_score()) ##STILL GETS DATA FROM TXT
 	
 func _save_lives():
 	var file = FileAccess.open("res://stat_files/live_sheet.txt",FileAccess.WRITE)
