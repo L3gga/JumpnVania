@@ -935,7 +935,7 @@ vertical_alignment = 1
 resize_font_to_fit = true
 maximum_font_size = 40
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=866604066]
+[node name="coin_ui" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=866604066]
 layout_mode = 2
 texture = ExtResource("11_hqns4")
 expand_mode = 2
