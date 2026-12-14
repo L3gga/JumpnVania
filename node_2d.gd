@@ -4,7 +4,7 @@ extends Node2D
 @onready var trans : Node2D = get_node("transition")
 @onready var enemy : CharacterBody2D = get_node("enemy")
 @onready var health : Sprite2D = get_node("CanvasLayer/healthbar")
-@onready var score : RichTextLabel = get_node("CanvasLayer/score")
+@onready var score : RichTextLabel = get_node("CanvasLayer/HBoxContainer/score")
 @onready var coin : Area2D = get_node("Coin")
 var next : PackedScene = load("res://dark_forest.tscn")
 var colorRec

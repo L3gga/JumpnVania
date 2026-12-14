@@ -869,7 +869,7 @@ scale = Vector2(3.595, 3.595)
 [node name="StaticBody2D2" parent="." unique_id=2128780382 instance=ExtResource("4_0hol4")]
 show_behind_parent = true
 texture_filter = 3
-position = Vector2(648, 327)
+position = Vector2(643, 323)
 metadata/_edit_lock_ = true
 
 [node name="TM" type="TileMap" parent="." unique_id=1914591041]
@@ -918,16 +918,24 @@ position = Vector2(157, 42.000004)
 scale = Vector2(0.4866667, 0.455)
 texture = ExtResource("9_4d7sh")
 
-[node name="coin_ui" type="Sprite2D" parent="CanvasLayer" unique_id=1150785041]
-position = Vector2(1098, 44)
-scale = Vector2(0.5, 0.52)
-texture = ExtResource("11_hqns4")
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=649761091]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -271.0
+offset_bottom = 79.0
+grow_horizontal = 0
+alignment = 2
 
-[node name="score" type="RichTextLabel" parent="CanvasLayer" unique_id=458157370]
-offset_left = 996.0
-offset_top = 8.0
-offset_right = 1044.0
-offset_bottom = 55.0
-scale = Vector2(1.555, 1.555)
+[node name="score" type="RichTextLabel" parent="CanvasLayer/HBoxContainer" unique_id=458157370]
+custom_minimum_size = Vector2(32.34, 1)
+layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 40
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=866604066]
+layout_mode = 2
+texture = ExtResource("11_hqns4")
+expand_mode = 2
